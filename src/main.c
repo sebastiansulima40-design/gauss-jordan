@@ -20,8 +20,13 @@ int main(int argc, char ** argv) {
 	x = createMatrix(b->r, 1);
 	if (x != NULL) {
 		res = backsubst(x,A,b);
-
-		printToScreen(x);
+		if (res == 0) {
+    printToScreen(x);
+} else if (res == 1) {
+    fprintf(stderr, "Błąd! dzielenie przez 0\n");
+} else {
+    fprintf(stderr, "Błąd! nieprawidlowe rozmiary macierzy\n");
+}
 	  freeMatrix(x);
 	} else {
 					fprintf(stderr,"Błąd! Nie mogłem utworzyć wektora wynikowego x.\n");
