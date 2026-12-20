@@ -5,9 +5,14 @@
  * Zwraca 2 - błąd nieprawidłowych rozmiarów macierzy
  */
 int  backsubst(Matrix *x, Matrix *mat, Matrix *b) {
-				x->data[1][0] = b->data[1][0] / mat->data[1][1];
-				x->data[0][0] = (b->data[0][0] - mat->data[0][1] * x->data[1][0]) / mat->data[0][0];
-				return 0;
+	for(int i = mat->r - 1; i >= 0; i--){
+	double pomocnicza = b->data[i][0];
+		for(int j = i+1; j < mat->c; j++){
+			pomocnicza = pomocnicza - x->data[j][0] * mat->data[i][j];
+		}
+    x->data[i][0] = pomocnicza / mat->data[i][i];
+	}
+	return 0;
 }
 
 
