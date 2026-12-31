@@ -1,4 +1,5 @@
 #include "gauss.h"
+#include "math.h"
 
 int eliminate(Matrix *mat, Matrix *b)
 {
